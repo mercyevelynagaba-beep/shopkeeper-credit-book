@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'creditbook-data-v1';
+const STORAGE_KEY = 'orbit-credit-data-v1';
 
 const dateToday = () => {
   const date = new Date();
@@ -11,19 +11,9 @@ const daysAgo = (days) => {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 };
 
-const sampleData = () => ({
-  customers: [
-    { id: 'sample-customer-1', name: 'Sarah Nakato', phone: '0772 123 456' },
-    { id: 'sample-customer-2', name: 'John Okello', phone: '0701 456 789' },
-    { id: 'sample-customer-3', name: 'Amina Nakanwagi', phone: '0755 890 123' }
-  ],
-  transactions: [
-    { id: 'sample-transaction-1', customerId: 'sample-customer-1', type: 'debt', item: 'Rice and cooking oil', amount: 45000, date: daysAgo(4) },
-    { id: 'sample-transaction-2', customerId: 'sample-customer-2', type: 'payment', item: '', amount: 20000, date: daysAgo(2) },
-    { id: 'sample-transaction-3', customerId: 'sample-customer-2', type: 'debt', item: 'Sugar and soap', amount: 30000, date: daysAgo(2) },
-    { id: 'sample-transaction-4', customerId: 'sample-customer-3', type: 'debt', item: 'Maize flour', amount: 25000, date: daysAgo(1) },
-    { id: 'sample-transaction-5', customerId: 'sample-customer-1', type: 'payment', item: '', amount: 15000, date: dateToday() }
-  ]
+const emptyData = () => ({
+  customers: [],
+  transactions: []
 });
 
 const moneyFormat = new Intl.NumberFormat('en-UG', { maximumFractionDigits: 0 });
@@ -60,11 +50,11 @@ try {
     if (!Array.isArray(parsed.customers) || !Array.isArray(parsed.transactions)) throw new Error('Invalid saved data format');
     data = parsed;
   } else {
-    data = sampleData();
+    data = emptyData();
   }
 } catch (error) {
-  data = sampleData();
-  storageNotice = 'Saved data could not be read. Sample data is shown for this session; check your browser storage before making changes.';
+  data = emptyData();
+  storageNotice = 'Saved data could not be read. Starting with an empty book for this session; check your browser storage before making changes.';
   console.error('Unable to load Orbit Credit data:', error);
 }
 
@@ -154,7 +144,17 @@ function badgeIcon(isDebt) {
 
 function transactionTable(transactions, includeActions = false) {
   if (!transactions.length) {
-    return emptyState('No matching transactions', 'Record customer credit or payments to see them here.');
+    const hasTx = data.transactions.length > 0;
+    const actionBtn = hasTx
+      ? ''
+      : data.customers.length
+        ? '<button class="pill-btn pill-btn-dark" type="button" data-action="record-debt">+ Record Credit</button>'
+        : '<button class="pill-btn pill-btn-dark" type="button" data-action="add-customer">+ Add Customer</button>';
+    return emptyState(
+      hasTx ? 'No matching transactions' : 'No transactions yet',
+      hasTx ? 'Try another search term.' : 'Add a customer and record credit or payments to see them here.',
+      actionBtn
+    );
   }
   const rows = transactions.map((transaction) => {
     const customer = customerById(transaction.customerId);
@@ -239,13 +239,14 @@ function renderDebtorBars(totalOutstanding) {
     .slice(0, 3);
 
   if (!ranked.length || totalOutstanding <= 0) {
+    const hasActivity = data.transactions.length > 0;
     container.innerHTML = `
       <div class="debtor-bar-row">
         <div class="debtor-bar-meta">
           <span class="debtor-bar-pct">0<small>%</small></span>
-          <span class="debtor-bar-name"><span class="dot-swatch" style="background:#D6F36B"></span>All settled</span>
+          <span class="debtor-bar-name"><span class="dot-swatch" style="background:${hasActivity ? '#D6F36B' : '#D5D8DE'}"></span>${hasActivity ? 'All settled' : 'No records yet'}</span>
         </div>
-        <div class="bar-track"><div class="bar-fill" style="width:100%;background:#D6F36B"></div></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${hasActivity ? '100%' : '0%'};background:#D6F36B"></div></div>
       </div>`;
     return;
   }
@@ -275,9 +276,12 @@ function renderDotMatrix(recoveryRate) {
   const rows = 6;
   const txList = data.transactions;
 
-  // Build 9 daily buckets ending today, scaled smoothly with recoveryRate
   const colHeights = [];
   for (let i = cols - 1; i >= 0; i -= 1) {
+    if (!txList.length) {
+      colHeights.push(0);
+      continue;
+    }
     const dayKey = daysAgo(i);
     const dayAmount = txList
       .filter((tx) => tx.date === dayKey)
@@ -330,22 +334,26 @@ function renderActivityChart() {
 
   const maxVal = Math.max(1, ...buckets.flatMap((b) => [b.credit, b.payment]));
 
-  // Default highlight: user selected index, or the bucket with highest activity, or Today
+  const hasAnyBucketData = buckets.some((b) => b.credit > 0 || b.payment > 0);
+
+  // Default highlight: user selected index, or the bucket with highest activity when data exists
   let activeIdx = selectedChartIndex;
-  if (activeIdx === null || activeIdx < 0 || activeIdx >= buckets.length) {
-    let bestScore = -1;
+  if (hasAnyBucketData && (activeIdx === null || activeIdx < 0 || activeIdx >= buckets.length)) {
+    let bestScore = 0;
     buckets.forEach((b, idx) => {
       const score = b.credit + b.payment;
-      if (score >= bestScore) {
+      if (score > 0 && score >= bestScore) {
         bestScore = score;
         activeIdx = idx;
       }
     });
+  } else if (!hasAnyBucketData) {
+    activeIdx = null;
   }
 
   const totalCredit = buckets.reduce((sum, b) => sum + b.credit, 0);
   const totalPayment = buckets.reduce((sum, b) => sum + b.payment, 0);
-  const activeBucket = buckets[activeIdx] || { credit: totalCredit, payment: totalPayment };
+  const activeBucket = activeIdx !== null && buckets[activeIdx] ? buckets[activeIdx] : { credit: totalCredit, payment: totalPayment };
 
   document.getElementById('chart-credit-total').textContent = money(selectedChartIndex !== null ? activeBucket.credit : totalCredit);
   document.getElementById('chart-payment-total').textContent = money(selectedChartIndex !== null ? activeBucket.payment : totalPayment);
@@ -354,7 +362,7 @@ function renderActivityChart() {
   chartEl.innerHTML = buckets.map((bucket, idx) => {
     const creditHeight = bucket.credit > 0 ? Math.max(20, Math.round((bucket.credit / maxVal) * 108)) : 22;
     const paymentHeight = bucket.payment > 0 ? Math.max(18, Math.round((bucket.payment / maxVal) * 108)) : 16;
-    const isActive = idx === activeIdx;
+    const isActive = idx === activeIdx && (bucket.credit > 0 || bucket.payment > 0);
     return `
       <button class="chart-col ${isActive ? 'is-active' : ''}" type="button" data-chart-index="${idx}" title="${escapeHtml(bucket.label)}: Credit ${escapeHtml(money(bucket.credit))} · Repaid ${escapeHtml(money(bucket.payment))}">
         <div class="chart-bars">
@@ -387,7 +395,7 @@ function render() {
 
   const totalOutstanding = data.customers.reduce((sum, customer) => sum + Math.max(0, getBalance(customer.id)), 0);
   const owingAccounts = data.customers.filter((customer) => getBalance(customer.id) > 0).length;
-  const recoveryRate = totalCredit > 0 ? Math.min(100, Math.round((totalPayments / totalCredit) * 100)) : 100;
+  const recoveryRate = totalCredit > 0 ? Math.min(100, Math.round((totalPayments / totalCredit) * 100)) : 0;
   const unpaidShare = totalCredit > 0 ? Math.min(100, Math.round((totalOutstanding / Math.max(totalCredit, totalOutstanding)) * 100)) : 0;
 
   document.getElementById('total-outstanding-short').textContent = `UGX ${shortAmount(totalOutstanding)}`;
@@ -405,7 +413,7 @@ function render() {
   document.getElementById('payment-count-val').textContent = `${paymentEntries} paid`;
 
   document.getElementById('recovery-rate').textContent = recoveryRate;
-  document.getElementById('recovery-pill').textContent = recoveryRate >= 50 ? 'Healthy' : 'Collect';
+  document.getElementById('recovery-pill').textContent = totalCredit === 0 ? 'Ready' : (recoveryRate >= 50 ? 'Healthy' : 'Collect');
 
   renderDebtorBars(totalOutstanding);
   renderDotMatrix(recoveryRate);
