@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181A1C">
+  <title>Orbit Credit — Shopkeeper Credit Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#" data-page="dashboard" aria-label="Orbit Credit home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none">
+              <circle cx="9.5" cy="9.5" r="4.5" fill="#D6F36B"/>
+              <circle cx="18.5" cy="9.5" r="4.5" fill="#D6F36B" fill-opacity="0.85"/>
+              <circle cx="9.5" cy="18.5" r="4.5" fill="#D6F36B" fill-opacity="0.85"/>
+              <path d="M18.5 14a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Z" fill="#B9B2F6"/>
+            </svg>
+          </span>
+          <span class="brand-name">orbit <span class="brand-accent">credit</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" type="button" data-page="dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg class="icon-solid" viewBox="0 0 20 20" fill="currentColor">
+                <rect x="2.5" y="2.5" width="6.2" height="6.2" rx="1.8"/>
+                <rect x="11.3" y="2.5" width="6.2" height="6.2" rx="1.8"/>
+                <rect x="2.5" y="11.3" width="6.2" height="6.2" rx="1.8"/>
+                <rect x="11.3" y="11.3" width="6.2" height="6.2" rx="1.8"/>
+              </svg>
+              <svg class="icon-outline" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="5.5" height="5.5" rx="1.5"/>
+                <rect x="11.5" y="3" width="5.5" height="5.5" rx="1.5"/>
+                <rect x="3" y="11.5" width="5.5" height="5.5" rx="1.5"/>
+                <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+            <span class="nav-badge" id="nav-badge-dashboard" hidden>0</span>
+          </button>
+
+          <button class="nav-link" type="button" data-page="customers">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13.5 16.5v-1.2a3.3 3.3 0 0 0-3.3-3.3H5.8a3.3 3.3 0 0 0-3.3 3.3v1.2"/>
+                <circle cx="8" cy="6.2" r="2.7"/>
+                <path d="M17.5 16.5v-1.1a2.9 2.9 0 0 0-2.1-2.8M13.3 3.7a2.6 2.6 0 0 1 0 5.1"/>
+              </svg>
+            </span>
+            <span class="nav-label">Customers</span>
+            <span class="nav-badge" id="nav-badge-customers" hidden>0</span>
+          </button>
+
+          <button class="nav-link" type="button" data-page="debtors">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.5 3.5h11a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15V5a1.5 1.5 0 0 1 1.5-1.5Z"/>
+                <path d="M3 7.5h14M13.5 12h1.5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Owing</span>
+            <span class="nav-badge" id="nav-badge-debtors" hidden>0</span>
+          </button>
+
+          <button class="nav-link" type="button" data-page="transactions">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.5 16.5v-5M10 16.5V6.5M14.5 16.5v-8M3 16.5h14"/>
+              </svg>
+            </span>
+            <span class="nav-label">Ledger</span>
+            <span class="nav-badge" id="nav-badge-transactions" hidden>0</span>
+          </button>
+
+          <button class="nav-link" type="button" data-action="record-payment">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 10a6 6 0 1 1-2.2-4.65"/>
+                <path d="M9.5 10l2 2 5-5"/>
+              </svg>
+            </span>
+            <span class="nav-label">Payments</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-promo">
+        <h3>Quick Credit</h3>
+        <p>Record new shop credit or update a customer account.</p>
+        <div class="promo-art" aria-hidden="true">
+          <svg viewBox="0 0 140 84" fill="none">
+            <circle cx="28" cy="30" r="8" fill="#4E2A4F"/>
+            <circle cx="110" cy="22" r="5" fill="#181A1C"/>
+            <circle cx="116" cy="48" r="7" fill="#B9B2F6"/>
+            <circle cx="38" cy="64" r="4" fill="#181A1C" fill-opacity="0.22"/>
+            <g transform="rotate(26 72 44)">
+              <path d="M56 16c10-6 24-6 32 0l-4 36H60l-4-36Z" fill="url(#orbitBookGrad)"/>
+              <rect x="64" y="24" width="16" height="10" rx="5" fill="#181A1C"/>
+              <circle cx="72" cy="29" r="3" fill="#D6F36B"/>
+              <path d="M58 44l-10 12h12l-2-12Z" fill="#B9B2F6"/>
+              <path d="M86 44l10 12H84l2-12Z" fill="#B9B2F6"/>
+              <path d="M66 52h12l-6 18-6-18Z" fill="#FF8E53"/>
+            </g>
+            <defs>
+              <linearGradient id="orbitBookGrad" x1="56" y1="12" x2="90" y2="54" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4A2759"/>
+                <stop offset="0.55" stop-color="#8A4FFF"/>
+                <stop offset="1" stop-color="#FF6B7A"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <button class="promo-cta" type="button" data-action="record-debt">Record Credit</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="profile-pill">
+          <span class="shop-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l1.5-5h15L21 9"/>
+              <path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+              <path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/>
+            </svg>
+          </span>
+          <div class="profile-meta">
+            <strong>Orbit Credit</strong>
+            <span>shopkeeper.ledger</span>
+          </div>
+          <span class="profile-chevron" aria-hidden="true">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 6.5L8 10l3.5-3.5"/>
+            </svg>
+          </span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-wrap" id="global-search-wrap">
+            <label class="global-search">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="9" r="5.75"/>
+                <path d="M13.5 13.5L17 17"/>
+              </svg>
+              <input id="global-search" type="search" placeholder="Search customers, items..." autocomplete="off" aria-label="Search customers, phones, or items">
+            </label>
+            <div class="search-dropdown" id="search-dropdown" hidden role="region" aria-label="Search results"></div>
+          </div>
+          <button class="bell-button" type="button" data-page="debtors" title="View customers with outstanding balance" aria-label="View owing customers">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14.8 13.5H5.2l1.1-1.6V8.5a3.7 3.7 0 1 1 7.4 0v3.4l1.1 1.6Z"/>
+              <path d="M8.5 15.8a1.7 1.7 0 0 0 3 0"/>
+            </svg>
+            <span class="bell-badge" id="bell-badge" hidden>0</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title">Credit Overview</h1>
+          <p class="hero-subtitle" id="page-subtitle">Take control of your shop credit book today!</p>
+        </div>
+        <div class="hero-controls">
+          <span class="today-label" id="today-label"></span>
+          <select class="period-pill" id="period-filter" aria-label="Filter dashboard period">
+            <option value="all">All Time</option>
+            <option value="30">30 Days</option>
+            <option value="7">7 Days</option>
+          </select>
+          <button class="hero-action-btn" type="button" data-action="record-payment">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3v10M3 8h10"/>
+            </svg>
+            <span>Payment</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="notice" class="notice" role="status" hidden></div>
+
+      <section class="page-section active" id="page-dashboard" aria-labelledby="page-title">
+        <div class="bento-grid">
+          <article class="bento-card card-tall">
+            <div class="card-top">
+              <div class="card-title-group">
+                <span class="card-icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 2.5L4.5 11h5.5l-1 6.5L15.5 9H10l1-6.5Z"/>
+                  </svg>
+                </span>
+                <h2>Credit Breakdown</h2>
+              </div>
+              <button class="kebab-btn" type="button" data-action="record-debt" title="Record credit" aria-label="Record credit">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <circle cx="8" cy="3.2" r="1.15"/><circle cx="8" cy="8" r="1.15"/><circle cx="8" cy="12.8" r="1.15"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="kpi-main">
+              <span class="kpi-big" id="total-outstanding-short">UGX 0</span>
+              <span class="kpi-delta-pill" id="outstanding-pill">0%</span>
+            </div>
+            <p class="kpi-caption" id="total-outstanding-full">UGX 0 outstanding today</p>
+
+            <div class="bubble-stage" aria-label="Credit, outstanding balance, and payments breakdown">
+              <div class="bubble bubble-lavender" id="bubble-credit">
+                <strong id="bubble-credit-val">0</strong>
+                <span>credit</span>
+              </div>
+              <div class="bubble bubble-obsidian" id="bubble-balance">
+                <strong id="bubble-balance-val">0</strong>
+                <span>owing</span>
+              </div>
+              <div class="bubble bubble-lime" id="bubble-paid">
+                <strong id="bubble-paid-val">0</strong>
+                <span>repaid</span>
+              </div>
+            </div>
+
+            <div class="debtor-bars" id="top-debtor-bars"></div>
+          </article>
+
+          <div class="bento-right">
+            <div class="bento-top-row">
+              <div class="compact-stack">
+                <article class="bento-card compact-card">
+                  <div class="card-top">
+                    <div class="card-title-group">
+                      <span class="card-icon-circle" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="8" cy="6.5" r="2.7"/>
+                          <path d="M3 16c0-2.5 2.2-4.2 5-4.2s5 1.7 5 4.2"/>
+                          <path d="M14 5.5a2.3 2.3 0 0 1 0 4.4M17 16c0-1.9-1.1-3.3-2.8-3.9"/>
+                        </svg>
+                      </span>
+                      <h2>Customers</h2>
+                    </div>
+                    <button class="kebab-btn" type="button" data-action="add-customer" title="Add customer" aria-label="Add customer">
+                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <circle cx="8" cy="3.2" r="1.15"/><circle cx="8" cy="8" r="1.15"/><circle cx="8" cy="12.8" r="1.15"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="compact-bottom">
+                    <div class="compact-value"><strong id="customer-count">0</strong><span>total</span></div>
+                    <div class="compact-meta"><span id="owing-count-label">Owing</span><strong id="owing-count-val">0 accts</strong></div>
+                  </div>
+                </article>
+
+                <article class="bento-card compact-card">
+                  <div class="card-top">
+                    <div class="card-title-group">
+                      <span class="card-icon-circle" aria-hidden="true">
+                        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4.5 10.5l4-4 3 3 4-4"/>
+                          <path d="M13 5.5h2.5V8"/>
+                          <path d="M4 15.5h12"/>
+                        </svg>
+                      </span>
+                      <h2>Payments</h2>
+                    </div>
+                    <button class="kebab-btn" type="button" data-action="record-payment" title="Record payment" aria-label="Record payment">
+                      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <circle cx="8" cy="3.2" r="1.15"/><circle cx="8" cy="8" r="1.15"/><circle cx="8" cy="12.8" r="1.15"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="compact-bottom">
+                    <div class="compact-value"><strong id="total-payments-short">0</strong><span>UGX</span></div>
+                    <div class="compact-meta"><span>Entries</span><strong id="payment-count-val">0 paid</strong></div>
+                  </div>
+                </article>
+              </div>
+
+              <article class="bento-card index-card">
+                <div class="card-top">
+                  <div class="card-title-group">
+                    <span class="card-icon-circle" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="6.5" cy="6.5" r="1.5"/>
+                        <circle cx="13.5" cy="13.5" r="1.5"/>
+                        <path d="M14 6L6 14"/>
+                      </svg>
+                    </span>
+                    <h2>Recovery Index</h2>
+                  </div>
+                  <button class="kebab-btn" type="button" data-page="transactions" title="View ledger" aria-label="View ledger">
+                    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                      <circle cx="8" cy="3.2" r="1.15"/><circle cx="8" cy="8" r="1.15"/><circle cx="8" cy="12.8" r="1.15"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="index-kpi">
+                  <span class="kpi-big" id="recovery-rate">0</span><span class="index-unit">%</span>
+                  <span class="kpi-delta-pill" id="recovery-pill">Paid</span>
+                </div>
+                <div class="dot-matrix" id="dot-matrix" aria-hidden="true"></div>
+              </article>
+            </div>
+
+            <article class="bento-card dark-card">
+              <div class="card-top">
+                <div class="card-title-group">
+                  <span class="card-icon-circle dark-circle" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13.5 11.5A4.8 4.8 0 0 1 7.8 4.2a5.5 5.5 0 1 0 7.7 7.7 4.8 4.8 0 0 1-2-.4Z"/>
+                    </svg>
+                  </span>
+                  <h2>Credit Activity</h2>
+                </div>
+                <select class="dark-pill-select" id="chart-mode" aria-label="Chart granularity">
+                  <option value="7d">Last 7 Days</option>
+                  <option value="monthly">Monthly</option>
+                </select>
+              </div>
+
+              <div class="dark-metrics">
+                <div class="dark-metric">
+                  <span class="metric-pip pip-lime"></span>
+                  <div>
+                    <strong id="chart-credit-total">UGX 0</strong>
+                    <span>Credit Issued</span>
+                  </div>
+                </div>
+                <div class="dark-metric">
+                  <span class="metric-pip pip-lavender"></span>
+                  <div>
+                    <strong id="chart-payment-total">UGX 0</strong>
+                    <span>Payments Received</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bar-chart" id="activity-bar-chart"></div>
+            </article>
+          </div>
+        </div>
+
+        <article class="bento-card table-card">
+          <div class="card-heading">
+            <div class="card-title-group">
+              <span class="card-icon-circle" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 6h10M5 10h10M5 14h6"/>
+                </svg>
+              </span>
+              <div>
+                <h2>Recent Transactions</h2>
+                <p>Latest credit entries and customer repayments</p>
+              </div>
+            </div>
+            <div class="card-heading-actions">
+              <button class="pill-btn pill-btn-light" type="button" data-action="add-customer">+ Add Customer</button>
+              <button class="pill-btn pill-btn-dark" type="button" data-page="transactions">View all →</button>
+            </div>
+          </div>
+          <div id="recent-transactions"></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="page-customers" aria-labelledby="page-title">
+        <div class="section-toolbar">
+          <div>
+            <h2>All Customers</h2>
+            <p>Manage customer profiles, credit issued, payments, and open balances.</p>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="pill-btn pill-btn-light" type="button" data-action="record-payment">+ Payment</button>
+            <button class="pill-btn pill-btn-dark" type="button" data-action="add-customer">+ Add Customer</button>
+          </div>
+        </div>
+        <article class="bento-card table-card">
+          <label class="search-box">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.75"/><path d="M13.5 13.5L17 17"/>
+            </svg>
+            <input id="customer-search" type="search" placeholder="Search by customer name or phone..." autocomplete="off">
+          </label>
+          <div id="customer-list"></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="page-debtors" aria-labelledby="page-title">
+        <div class="section-toolbar">
+          <div>
+            <h2>Customers Owing</h2>
+            <p>Accounts with an active unpaid balance ready for follow-up or repayment.</p>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="pill-btn pill-btn-dark" type="button" data-action="record-payment">+ Record Payment</button>
+          </div>
+        </div>
+        <article class="bento-card table-card">
+          <div id="debtor-list"></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="page-transactions" aria-labelledby="page-title">
+        <div class="section-toolbar">
+          <div>
+            <h2>Transaction Ledger</h2>
+            <p>Complete chronological history of shop credit and payments.</p>
+          </div>
+          <div class="toolbar-buttons">
+            <button class="pill-btn pill-btn-light" type="button" data-action="record-payment">+ Record Payment</button>
+            <button class="pill-btn pill-btn-dark" type="button" data-action="record-debt">+ Record Credit</button>
+          </div>
+        </div>
+        <article class="bento-card table-card">
+          <div id="transaction-list"></div>
+        </article>
+      </section>
+
+      <footer class="main-footer">Orbit Credit <span>·</span> Saved privately on this device</footer>
+    </main>
+  </div>
+
+  <dialog class="app-dialog" id="customer-dialog" aria-labelledby="customer-dialog-title">
+    <form id="customer-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">CUSTOMER ACCOUNT</p>
+          <h2 id="customer-dialog-title">Add a customer</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <label class="field-label" for="customer-name">Customer name</label>
+      <input class="form-control" id="customer-name" name="name" type="text" maxlength="80" placeholder="e.g. Amina Nakanwagi" required>
+      <label class="field-label" for="customer-phone">Phone number <span class="optional">(optional)</span></label>
+      <input class="form-control" id="customer-phone" name="phone" type="tel" maxlength="30" placeholder="e.g. 0772 123 456">
+      <div class="dialog-actions">
+        <button class="pill-btn pill-btn-light" type="button" data-close-dialog>Cancel</button>
+        <button class="pill-btn pill-btn-dark" type="submit">Save customer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog" id="transaction-dialog" aria-labelledby="transaction-dialog-title">
+    <form id="transaction-form">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow" id="transaction-dialog-eyebrow">CUSTOMER ACCOUNT</p>
+          <h2 id="transaction-dialog-title">Record credit</h2>
+        </div>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+      <label class="field-label" for="transaction-customer">Customer</label>
+      <select class="form-control" id="transaction-customer" name="customerId" required></select>
+      <div id="item-field">
+        <label class="field-label" for="transaction-item">Item purchased</label>
+        <input class="form-control" id="transaction-item" name="item" type="text" maxlength="120" placeholder="e.g. 2 bags of rice">
+      </div>
+      <label class="field-label" for="transaction-amount">Amount (UGX)</label>
+      <input class="form-control" id="transaction-amount" name="amount" type="number" min="1" step="1" placeholder="e.g. 25000" required>
+      <p class="balance-hint" id="transaction-balance-hint"></p>
+      <label class="field-label" for="transaction-date">Date</label>
+      <input class="form-control" id="transaction-date" name="date" type="date" required>
+      <div class="dialog-actions">
+        <button class="pill-btn pill-btn-light" type="button" data-close-dialog>Cancel</button>
+        <button class="pill-btn pill-btn-dark" id="transaction-submit" type="submit">Save credit</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
